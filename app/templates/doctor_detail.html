@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">Dr. {{ doctor.name }}</h1>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Specialist:</dt>
+                    <dd class="col-sm-9">{{ doctor.specialist }}</dd>
+                    
+                    <dt class="col-sm-3">Title:</dt>
+                    <dd class="col-sm-9">{{ doctor.title }}</dd>
+                    
+                    <dt class="col-sm-3">Phone:</dt>
+                    <dd class="col-sm-9">{{ doctor.phone }}</dd>
+                    
+                    <dt class="col-sm-3">Email:</dt>
+                    <dd class="col-sm-9">{{ doctor.email }}</dd>
+                </dl>
+                
+                {% if doctor.bio %}
+                <div class="mt-4">
+                    <h5>About</h5>
+                    <p>{{ doctor.bio }}</p>
+                </div>
+                {% endif %}
+                
+                {% if current_user.is_authenticated %}
+                <div class="mt-4">
+                    <a href="{{ url_for('main.book_appointment') }}" class="btn btn-primary">Book Appointment</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

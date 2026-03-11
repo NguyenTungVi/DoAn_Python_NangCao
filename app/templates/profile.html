@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">{{ user.name or user.username }}</h1>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Username:</dt>
+                    <dd class="col-sm-9">{{ user.username }}</dd>
+                    
+                    <dt class="col-sm-3">Email:</dt>
+                    <dd class="col-sm-9">{{ user.email }}</dd>
+                    
+                    <dt class="col-sm-3">Phone:</dt>
+                    <dd class="col-sm-9">{{ user.phone or 'N/A' }}</dd>
+                    
+                    <dt class="col-sm-3">Address:</dt>
+                    <dd class="col-sm-9">{{ user.address or 'N/A' }}</dd>
+                </dl>
+                
+                {% if current_user.is_authenticated and current_user.id == user.id %}
+                <div class="mt-4">
+                    <a href="{{ url_for('main.edit_profile') }}" class="btn btn-primary">Edit Profile</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <h3>Appointments</h3>
+        {% if appointments.items %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments.items %}
+                    <tr>
+                        <td>Dr. {{ appointment.doctor.name }}</td>
+                        <td>{{ appointment.appointment_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td><span class="badge bg-info">{{ appointment.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if appointments.has_prev or appointments.has_next %}
+        <nav>
+            <ul class="pagination">
+                {% if appointments.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('main.profile', username=user.username, page=appointments.prev_num) }}">Previous</a>
+                </li>
+                {% endif %}
+                {% if appointments.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('main.profile', username=user.username, page=appointments.next_num) }}">Next</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        {% else %}
+        <p class="text-muted">No appointments yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

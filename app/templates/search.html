@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">Search</h1>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            {{ form.query.label(class="form-label") }}
+                            {{ form.query(class="form-control") }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.search_type.label(class="form-label") }}
+                            {{ form.search_type(class="form-control") }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if results %}
+        <h3>Search Results</h3>
+        <div class="row">
+            {% for result in results %}
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        {% if result.__class__.__name__ == 'Doctor' %}
+                            <h5 class="card-title">Dr. {{ result.name }}</h5>
+                            <p class="card-text">{{ result.specialist }}</p>
+                            <p class="card-text"><small class="text-muted">{{ result.phone }}</small></p>
+                            <a href="{{ url_for('main.doctor_detail', doctor_id=result.id) }}" class="btn btn-sm btn-primary">View Profile</a>
+                        {% elif result.__class__.__name__ == 'Drug' %}
+                            <h5 class="card-title">{{ result.name }}</h5>
+                            <p class="card-text">{{ result.generic_name }}</p>
+                            <p class="card-text"><small class="text-muted">{{ result.unit }}</small></p>
+                        {% elif result.__class__.__name__ == 'User' %}
+                            <h5 class="card-title">{{ result.name }}</h5>
+                            <p class="card-text">{{ result.username }}</p>
+                            <a href="{{ url_for('main.profile', username=result.username) }}" class="btn btn-sm btn-primary">View Profile</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% elif form.is_submitted() %}
+        <p class="text-muted">No results found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

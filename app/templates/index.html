@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-lg-8 mx-auto text-center">
+        <h1 class="display-4 text-white mb-4">Welcome to Clinic Management</h1>
+        <p class="text-white-50 fs-5 mb-4">Book appointments, manage your medical records, and connect with healthcare professionals.</p>
+        {% if not current_user.is_authenticated %}
+        <div>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg me-2">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline-light btn-lg">Register</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h2 class="text-white mb-4">Our Doctors</h2>
+        {% if doctors %}
+        <div class="row">
+            {% for doctor in doctors %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Dr. {{ doctor.name }}</h5>
+                        <p class="card-text text-muted">{{ doctor.specialist }}</p>
+                        <p class="card-text">{{ doctor.title }}</p>
+                        <p class="card-text"><small class="text-muted">📞 {{ doctor.phone }}</small></p>
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('main.doctor_detail', doctor_id=doctor.id) }}" class="btn btn-primary">View Profile</a>
+                        <a href="{{ url_for('main.book_appointment') }}" class="btn btn-outline-primary">Book Appointment</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-white">No doctors available at the moment.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

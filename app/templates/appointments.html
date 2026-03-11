@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">My Appointments</h1>
+        
+        {% if appointments.items %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments.items %}
+                    <tr>
+                        <td>Dr. {{ appointment.doctor.name }}</td>
+                        <td>{{ appointment.appointment_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ appointment.reason }}</td>
+                        <td><span class="badge bg-info">{{ appointment.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if appointments.has_prev or appointments.has_next %}
+        <nav>
+            <ul class="pagination">
+                {% if appointments.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('main.appointments', page=appointments.prev_num) }}">Previous</a>
+                </li>
+                {% endif %}
+                {% if appointments.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('main.appointments', page=appointments.next_num) }}">Next</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        {% else %}
+        <p class="text-muted">You don't have any appointments yet. <a href="{{ url_for('main.book_appointment') }}">Book one now!</a></p>
+        {% endif %}
+        
+        <div class="mt-4">
+            <a href="{{ url_for('main.book_appointment') }}" class="btn btn-primary">Book New Appointment</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
