@@ -9,7 +9,7 @@ Tài liệu này hướng dẫn cách chạy project sau khi clone từ GitHub s
 Mở terminal và chạy:
 
 ```bash
-git clone <link-repository>
+git clone https://github.com/NguyenTungVi/DoAn_Python_NangCao
 cd Blog-Project
 ```
 
